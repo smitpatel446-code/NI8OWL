@@ -1,0 +1,764 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NI8OWL â€” Luxury Nightclub Experience in Daman</title>
+  <meta name="description"
+    content="Experience luxury nightlife, premium DJ nights, beachside vibes, cocktails, and unforgettable entertainment at NI8OWL, Devka Beach Resort, Daman." />
+  <meta name="keywords"
+    content="NI8OWL, Nightclub Daman, Luxury Nightlife Daman, DJ Night Daman, Devka Beach Resort, VIP Club Daman" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700;900&family=Oswald:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader">
+    <canvas id="loaderCanvas"></canvas>
+    <div class="loader-content">
+      <div class="owl-eyes-loader">
+        <div class="eye-loader left-eye">
+          <div class="pupil"></div>
+        </div>
+        <div class="eye-loader right-eye">
+          <div class="pupil"></div>
+        </div>
+      </div>
+      <div class="loader-logo-wrap">
+        <img src="Black and Gold Vintage Luxury Hotel Logo (2).png" alt="NI8OWL" class="loader-logo" id="loaderLogo" />
+      </div>
+      <div class="loader-tagline">CAPTURE THE NIGHTS</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+    <div class="smoke-overlay"></div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <img src="Black and Gold Vintage Luxury Hotel Logo (2).png" alt="NI8OWL" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Experience</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20book%20at%20NI8OWL" target="_blank"
+        class="nav-cta">RESERVE</a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#about" onclick="closeMobileMenu()">Experience</a></li>
+        <li><a href="#gallery" onclick="closeMobileMenu()">Gallery</a></li>
+        <li><a href="#events" onclick="closeMobileMenu()">Events</a></li>
+        <li><a href="#booking" onclick="closeMobileMenu()">Book Now</a></li>
+        <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-laser-lights">
+      <div class="laser l1"></div>
+      <div class="laser l2"></div>
+      <div class="laser l3"></div>
+      <div class="laser l4"></div>
+      <div class="laser l5"></div>
+      <div class="laser l6"></div>
+    </div>
+    <div class="hero-smoke"></div>
+    <div class="hero-content" id="heroContent">
+      <div class="hero-eyebrow">DEVKA BEACH RESORT Â· DAMAN</div>
+      <div class="hero-logo-wrap">
+        <img src="Black and Gold Vintage Luxury Hotel Logo (2).png" alt="NI8OWL" class="hero-logo" id="heroLogo" />
+        <div class="hero-logo-glow"></div>
+      </div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="title-ni8">NI8</span><span class="title-owl">OWL</span>
+      </h1>
+      <div class="hero-tagline" id="heroTagline">CAPTURE THE NIGHTS</div>
+      <p class="hero-sub" id="heroSub">The Ultimate Nightlife Experience in Daman</p>
+      <div class="hero-buttons" id="heroButtons">
+        <a href="#booking" class="btn btn-gold">BOOK NOW</a>
+        <a href="#about" class="btn btn-glass">EXPLORE NIGHTLIFE</a>
+        <a href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20make%20a%20reservation%20at%20NI8OWL"
+          target="_blank" class="btn btn-whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          WHATSAPP
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+    <div class="particles-container" id="heroParticles"></div>
+  </section>
+
+  <!-- ===== ABOUT / EXPERIENCE ===== -->
+  <section id="about">
+    <div class="about-bg-glow"></div>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left" data-scroll-reveal>
+          <div class="about-visual-stack">
+            <div class="about-card ac1">
+              <div class="ac-icon">ðŸŽ§</div>
+              <div class="ac-label">Premium DJ Nights</div>
+            </div>
+            <div class="about-card ac2">
+              <div class="ac-icon">ðŸ¥‚</div>
+              <div class="ac-label">Signature Cocktails</div>
+            </div>
+            <div class="about-card ac3">
+              <div class="ac-icon">ðŸŒŠ</div>
+              <div class="ac-label">Beachside Vibes</div>
+            </div>
+            <div class="about-card ac4">
+              <div class="ac-icon">ðŸ‘‘</div>
+              <div class="ac-label">VIP Experience</div>
+            </div>
+            <div class="about-center-circle">
+              <img src="Black and Gold Vintage Luxury Hotel Logo (2).png" alt="NI8OWL" />
+            </div>
+          </div>
+        </div>
+        <div class="about-right" data-scroll-reveal>
+          <div class="section-eyebrow">THE EXPERIENCE</div>
+          <h2 class="about-headline">Where Music<br /><span class="gold-text">Meets Luxury</span></h2>
+          <p class="about-desc">
+            The city's disco lights come alive to capture the club's energy and sound. At NI8OWL, every night is a
+            cinematic journey â€” from pulsating beats on the dance floor to serene beachside luxury.
+          </p>
+          <div class="about-features">
+            <div class="feature-item"><span class="feat-dot"></span>Premium DJ Nights</div>
+            <div class="feature-item"><span class="feat-dot"></span>Luxury Lounge</div>
+            <div class="feature-item"><span class="feat-dot"></span>Beachside Vibes</div>
+            <div class="feature-item"><span class="feat-dot"></span>Signature Cocktails</div>
+            <div class="feature-item"><span class="feat-dot"></span>VIP Experience</div>
+            <div class="feature-item"><span class="feat-dot"></span>Live Music Energy</div>
+          </div>
+          <div class="about-counters">
+            <div class="counter-item">
+              <div class="counter-num" data-target="5000">0</div>
+              <div class="counter-plus">+</div>
+              <div class="counter-label">Happy Guests</div>
+            </div>
+            <div class="counter-item">
+              <div class="counter-num" data-target="100">0</div>
+              <div class="counter-plus">+</div>
+              <div class="counter-label">Night Events</div>
+            </div>
+            <div class="counter-item">
+              <div class="counter-num" data-target="50">0</div>
+              <div class="counter-plus">+</div>
+              <div class="counter-label">Premium DJs</div>
+            </div>
+            <div class="counter-item">
+              <div class="counter-num" data-target="1">0</div>
+              <div class="counter-plus">#</div>
+              <div class="counter-label">Club in Daman</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3D NIGHTLIFE SECTION ===== -->
+  <section id="nightlife3d">
+    <canvas id="nightlifeCanvas"></canvas>
+    <div class="nightlife-overlay">
+      <div class="nl-content" data-scroll-reveal>
+        <div class="section-eyebrow center">IMMERSIVE EXPERIENCE</div>
+        <h2 class="nl-headline">Step Into The <span class="gold-text">Night</span></h2>
+        <p class="nl-desc">A universe of sound, light, and luxury awaits you at Daman's most iconic nightlife
+          destination.</p>
+      </div>
+    </div>
+    <div class="nl-floating-tags">
+      <div class="nl-tag t1">ðŸ”Š BASS DROPS</div>
+      <div class="nl-tag t2">âœ¨ VIP TABLES</div>
+      <div class="nl-tag t3">ðŸŒŠ BEACH VIBES</div>
+      <div class="nl-tag t4">ðŸ¹ COCKTAILS</div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header" data-scroll-reveal>
+        <div class="section-eyebrow center">THE GALLERY</div>
+        <h2 class="section-title">Nights <span class="gold-text">Remembered</span></h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gal-item gi-tall" data-scroll-reveal style="--delay:0s">
+          <div class="gal-inner" style="background: linear-gradient(135deg, #1a0a00 0%, #3d1f00 50%, #1a0a00 100%);">
+            <div class="gal-overlay">
+              <div class="gal-icon">ðŸŽ§</div>
+              <div class="gal-label">DJ Night</div>
+            </div>
+            <div class="gal-particles"></div>
+          </div>
+        </div>
+        <div class="gal-item" data-scroll-reveal style="--delay:0.1s">
+          <div class="gal-inner" style="background: linear-gradient(135deg, #0d0d1a 0%, #1a1a3d 50%, #0d0d1a 100%);">
+            <div class="gal-overlay">
+              <div class="gal-icon">ðŸ’«</div>
+              <div class="gal-label">Laser Show</div>
+            </div>
+          </div>
+        </div>
+        <div class="gal-item" data-scroll-reveal style="--delay:0.2s">
+          <div class="gal-inner" style="background: linear-gradient(135deg, #1a0000 0%, #3d0000 50%, #1a0000 100%);">
+            <div class="gal-overlay">
+              <div class="gal-icon">ðŸ¹</div>
+              <div class="gal-label">Cocktail Bar</div>
+            </div>
+          </div>
+        </div>
+        <div class="gal-item gi-wide" data-scroll-reveal style="--delay:0.15s">
+          <div class="gal-inner" style="background: linear-gradient(135deg, #001a0d 0%, #003d1a 50%, #001a0d 100%);">
+            <div class="gal-overlay">
+              <div class="gal-icon">ðŸŒŠ</div>
+              <div class="gal-label">Beachside Nights</div>
+            </div>
+          </div>
+        </div>
+        <div class="gal-item" data-scroll-reveal style="--delay:0.25s">
+          <div class="gal-inner" style="background: linear-gradient(135deg, #1a1500 0%, #3d3000 50%, #1a1500 100%);">
+            <div class="gal-overlay">
+              <div class="gal-icon">ðŸ‘‘</div>
+              <div class="gal-label">VIP Lounge</div>
+            </div>
+          </div>
+        </div>
+        <div class="gal-item gi-tall" data-scroll-reveal style="--delay:0.3s">
+          <div class="gal-inner" style="background: linear-gradient(135deg, #1a001a 0%, #3d003d 50%, #1a001a 100%);">
+            <div class="gal-overlay">
+              <div class="gal-icon">ðŸŽ†</div>
+              <div class="gal-label">Celebration</div>
+            </div>
+          </div>
+        </div>
+        <div class="gal-item" data-scroll-reveal style="--delay:0.35s">
+          <div class="gal-inner" style="background: linear-gradient(135deg, #00121a 0%, #00283d 50%, #00121a 100%);">
+            <div class="gal-overlay">
+              <div class="gal-icon">ðŸŽ¤</div>
+              <div class="gal-label">Live Performance</div>
+            </div>
+          </div>
+        </div>
+        <div class="gal-item gi-wide" data-scroll-reveal style="--delay:0.4s">
+          <div class="gal-inner" style="background: linear-gradient(135deg, #1a0a00 0%, #2d1500 50%, #1a0a00 100%);">
+            <div class="gal-overlay">
+              <div class="gal-icon">ðŸ’ƒ</div>
+              <div class="gal-label">Dance Floor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SIGNATURE EXPERIENCES ===== -->
+  <section id="experiences">
+    <div class="experiences-bg"></div>
+    <div class="container">
+      <div class="section-header" data-scroll-reveal>
+        <div class="section-eyebrow center">WHAT WE OFFER</div>
+        <h2 class="section-title">Signature <span class="gold-text">Experiences</span></h2>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-card" data-scroll-reveal style="--delay:0s">
+          <div class="exp-icon">ðŸ‘‘</div>
+          <h3>VIP Lounge</h3>
+          <p>Exclusive private tables, premium bottle service, and dedicated hosts for an unmatched luxury experience.
+          </p>
+          <div class="exp-glow"></div>
+        </div>
+        <div class="exp-card" data-scroll-reveal style="--delay:0.1s">
+          <div class="exp-icon">ðŸŽ§</div>
+          <h3>Live DJ Nights</h3>
+          <p>International and resident DJs spinning the hottest tracks across genres every weekend.</p>
+          <div class="exp-glow"></div>
+        </div>
+        <div class="exp-card" data-scroll-reveal style="--delay:0.2s">
+          <div class="exp-icon">ðŸ¹</div>
+          <h3>Signature Cocktails</h3>
+          <p>Crafted by award-winning mixologists with premium spirits and exotic ingredients.</p>
+          <div class="exp-glow"></div>
+        </div>
+        <div class="exp-card" data-scroll-reveal style="--delay:0.3s">
+          <div class="exp-icon">ðŸŒŠ</div>
+          <h3>Beachside Music</h3>
+          <p>Feel the ocean breeze as you dance under the stars at Devka Beach's most iconic venue.</p>
+          <div class="exp-glow"></div>
+        </div>
+        <div class="exp-card" data-scroll-reveal style="--delay:0.1s">
+          <div class="exp-icon">ðŸŽ‰</div>
+          <h3>Premium Events</h3>
+          <p>Curated themed nights, festival celebrations, and exclusive launch parties all year round.</p>
+          <div class="exp-glow"></div>
+        </div>
+        <div class="exp-card" data-scroll-reveal style="--delay:0.2s">
+          <div class="exp-icon">ðŸ¥‚</div>
+          <h3>Weekend Parties</h3>
+          <p>Every Friday and Saturday transforms into an electrifying night of pure luxury and energy.</p>
+          <div class="exp-glow"></div>
+        </div>
+        <div class="exp-card" data-scroll-reveal style="--delay:0.3s">
+          <div class="exp-icon">ðŸŽŠ</div>
+          <h3>Exclusive Nightlife</h3>
+          <p>Daman's most exclusive guest list, premium crowd, and curated nightlife atmosphere.</p>
+          <div class="exp-glow"></div>
+        </div>
+        <div class="exp-card" data-scroll-reveal style="--delay:0.4s">
+          <div class="exp-icon">ðŸŽ‚</div>
+          <h3>Luxury Celebrations</h3>
+          <p>Birthday bashes, anniversary nights, and corporate celebrations tailored to perfection.</p>
+          <div class="exp-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EVENTS ===== -->
+  <section id="events">
+    <div class="container">
+      <div class="section-header" data-scroll-reveal>
+        <div class="section-eyebrow center">UPCOMING</div>
+        <h2 class="section-title">Night <span class="gold-text">Events</span></h2>
+      </div>
+      <div class="events-list">
+        <div class="event-item" data-scroll-reveal style="--delay:0s">
+          <div class="event-date">
+            <div class="event-day">FRI</div>
+            <div class="event-num">16</div>
+            <div class="event-month">MAY</div>
+          </div>
+          <div class="event-info">
+            <div class="event-tag">DJ Night</div>
+            <h3 class="event-title">Gold Rush Friday</h3>
+            <p>International DJ Â· Electronic Â· Deep House</p>
+          </div>
+          <div class="event-meta">
+            <div class="event-time">9 PM â€” 3 AM</div>
+            <a href="#booking" class="event-btn">Book Now</a>
+          </div>
+          <div class="event-glow-line"></div>
+        </div>
+        <div class="event-item" data-scroll-reveal style="--delay:0.1s">
+          <div class="event-date">
+            <div class="event-day">SAT</div>
+            <div class="event-num">17</div>
+            <div class="event-month">MAY</div>
+          </div>
+          <div class="event-info">
+            <div class="event-tag">Weekend Party</div>
+            <h3 class="event-title">Neon Saturday</h3>
+            <p>Resident DJ Â· Bollywood Mix Â· EDM</p>
+          </div>
+          <div class="event-meta">
+            <div class="event-time">10 PM â€” 4 AM</div>
+            <a href="#booking" class="event-btn">Book Now</a>
+          </div>
+          <div class="event-glow-line"></div>
+        </div>
+        <div class="event-item" data-scroll-reveal style="--delay:0.2s">
+          <div class="event-date">
+            <div class="event-day">SUN</div>
+            <div class="event-num">18</div>
+            <div class="event-month">MAY</div>
+          </div>
+          <div class="event-info">
+            <div class="event-tag">Beach Club</div>
+            <h3 class="event-title">Sunday Sundown</h3>
+            <p>Acoustic Â· Lounge Â· Chill Vibes</p>
+          </div>
+          <div class="event-meta">
+            <div class="event-time">6 PM â€” 12 AM</div>
+            <a href="#booking" class="event-btn">Book Now</a>
+          </div>
+          <div class="event-glow-line"></div>
+        </div>
+        <div class="event-item featured-event" data-scroll-reveal style="--delay:0.3s">
+          <div class="event-date">
+            <div class="event-day">FRI</div>
+            <div class="event-num">23</div>
+            <div class="event-month">MAY</div>
+          </div>
+          <div class="event-info">
+            <div class="event-tag special">â˜… SPECIAL</div>
+            <h3 class="event-title">NI8OWL Anniversary Night</h3>
+            <p>International Artist Â· Full Production Â· VIP Only</p>
+          </div>
+          <div class="event-meta">
+            <div class="event-time">9 PM â€” 5 AM</div>
+            <a href="#booking" class="event-btn event-btn-gold">VIP Book</a>
+          </div>
+          <div class="event-glow-line gold-line"></div>
+        </div>
+        <div class="event-item" data-scroll-reveal style="--delay:0.4s">
+          <div class="event-date">
+            <div class="event-day">SAT</div>
+            <div class="event-num">24</div>
+            <div class="event-month">MAY</div>
+          </div>
+          <div class="event-info">
+            <div class="event-tag">Private Party</div>
+            <h3 class="event-title">Corporate Night</h3>
+            <p>Corporate Events Â· Private Setup Â· Premium Catering</p>
+          </div>
+          <div class="event-meta">
+            <div class="event-time">7 PM â€” 1 AM</div>
+            <a href="#booking" class="event-btn">Enquire</a>
+          </div>
+          <div class="event-glow-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOCIAL / INSTAGRAM ===== -->
+  <section id="social">
+    <div class="social-bg"></div>
+    <div class="container">
+      <div class="section-header" data-scroll-reveal>
+        <div class="section-eyebrow center">@NI8OWL_DAMAN</div>
+        <h2 class="section-title">Follow The <span class="gold-text">Night</span></h2>
+      </div>
+      <div class="social-grid">
+        <div class="social-card sc1" data-scroll-reveal style="--delay:0s">
+          <div class="sc-content">
+            <div class="sc-icon">ðŸŽ§</div>
+            <div class="sc-label">DJ Nights</div>
+          </div>
+          <div class="sc-overlay">
+            <span class="sc-heart">â™¥ 2.4K</span>
+          </div>
+        </div>
+        <div class="social-card sc2" data-scroll-reveal style="--delay:0.1s">
+          <div class="sc-content">
+            <div class="sc-icon">ðŸŒŠ</div>
+            <div class="sc-label">Beach Vibes</div>
+          </div>
+          <div class="sc-overlay">
+            <span class="sc-heart">â™¥ 3.1K</span>
+          </div>
+        </div>
+        <div class="social-card sc3" data-scroll-reveal style="--delay:0.2s">
+          <div class="sc-content">
+            <div class="sc-icon">ðŸ¹</div>
+            <div class="sc-label">Cocktails</div>
+          </div>
+          <div class="sc-overlay">
+            <span class="sc-heart">â™¥ 1.8K</span>
+          </div>
+        </div>
+        <div class="social-card sc4" data-scroll-reveal style="--delay:0.3s">
+          <div class="sc-content">
+            <div class="sc-icon">ðŸ’«</div>
+            <div class="sc-label">Lasers</div>
+          </div>
+          <div class="sc-overlay">
+            <span class="sc-heart">â™¥ 4.2K</span>
+          </div>
+        </div>
+        <div class="social-card sc5" data-scroll-reveal style="--delay:0.2s">
+          <div class="sc-content">
+            <div class="sc-icon">ðŸ‘‘</div>
+            <div class="sc-label">VIP</div>
+          </div>
+          <div class="sc-overlay">
+            <span class="sc-heart">â™¥ 2.9K</span>
+          </div>
+        </div>
+        <div class="social-card sc6" data-scroll-reveal style="--delay:0.3s">
+          <div class="sc-content">
+            <div class="sc-icon">ðŸŽ†</div>
+            <div class="sc-label">Parties</div>
+          </div>
+          <div class="sc-overlay">
+            <span class="sc-heart">â™¥ 5.3K</span>
+          </div>
+        </div>
+      </div>
+      <div class="social-cta" data-scroll-reveal>
+        <a href="https://instagram.com/ni8owl_daman" target="_blank" class="btn btn-gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+          FOLLOW @NI8OWL_DAMAN
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING ===== -->
+  <section id="booking">
+    <div class="booking-bg-canvas"></div>
+    <div class="container">
+      <div class="booking-wrap">
+        <div class="booking-left" data-scroll-reveal>
+          <div class="section-eyebrow">RESERVATIONS</div>
+          <h2 class="booking-title">Reserve Your <span class="gold-text">Night</span></h2>
+          <p class="booking-desc">Secure your table at Daman's most exclusive nightlife destination. Limited VIP spots
+            available every night.</p>
+          <div class="booking-info-items">
+            <div class="bii">
+              <span class="bii-icon">ðŸ“</span>
+              <div>
+                <div class="bii-label">Location</div>
+                <div class="bii-val">Plot No 78/7, Devka Beach Rd, Daman</div>
+              </div>
+            </div>
+            <div class="bii">
+              <span class="bii-icon">â°</span>
+              <div>
+                <div class="bii-label">Opening Hours</div>
+                <div class="bii-val">9:00 PM â€” 4:00 AM (Friâ€“Sun)</div>
+              </div>
+            </div>
+            <div class="bii">
+              <span class="bii-icon">ðŸ“ž</span>
+              <div>
+                <div class="bii-label">Reservations</div>
+                <div class="bii-val">+91 99999 99999</div>
+              </div>
+            </div>
+          </div>
+          <div class="booking-social-btns">
+            <a href="https://wa.me/919999999999" target="_blank" class="bsb whatsapp-bsb">WhatsApp Booking</a>
+            <a href="tel:+919999999999" class="bsb call-bsb">Call Us</a>
+          </div>
+        </div>
+        <div class="booking-right" data-scroll-reveal>
+          <div class="booking-form-wrap">
+            <h3>Reserve Your Table</h3>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your Name" class="luxury-input" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 00000 00000" class="luxury-input" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Number of Guests</label>
+                <select class="luxury-input">
+                  <option>2 Guests</option>
+                  <option>4 Guests</option>
+                  <option>6 Guests</option>
+                  <option>8+ Guests</option>
+                  <option>VIP Group</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Table Type</label>
+                <select class="luxury-input">
+                  <option>Regular Table</option>
+                  <option>VIP Table</option>
+                  <option>Dance Floor</option>
+                  <option>Lounge Area</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Date</label>
+                <input type="date" class="luxury-input" />
+              </div>
+              <div class="form-group">
+                <label>Arrival Time</label>
+                <input type="time" class="luxury-input" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Special Request</label>
+              <textarea placeholder="Birthday celebration, anniversary, bottle preferences..."
+                class="luxury-input luxury-textarea"></textarea>
+            </div>
+            <div class="form-buttons">
+              <button class="btn btn-gold full-btn" onclick="submitBooking()">RESERVE TABLE</button>
+              <a href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20book%20a%20VIP%20table%20at%20NI8OWL"
+                target="_blank" class="btn btn-whatsapp full-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                VIP WHATSAPP BOOKING
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT + MAP ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header" data-scroll-reveal>
+        <div class="section-eyebrow center">FIND US</div>
+        <h2 class="section-title">Come <span class="gold-text">Alive</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info" data-scroll-reveal>
+          <div class="contact-card">
+            <div class="cc-icon">ðŸ“</div>
+            <h4>Address</h4>
+            <p>Plot No 78/7, Devka Beach Rd, Devka, Nani Daman, Daman, Marwad, Dadra and Nagar Haveli and Daman and Diu
+              396210</p>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon">â°</div>
+            <h4>Hours</h4>
+            <p>Friday â€” Sunday<br />9:00 PM to 4:00 AM<br /><span class="gold-text">Special events on weekdays</span>
+            </p>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon">ðŸ“ž</div>
+            <h4>Contact</h4>
+            <p>+91 99999 99999</p>
+          </div>
+          <div class="contact-ctas">
+            <a href="https://wa.me/919999999999" target="_blank" class="contact-btn whatsapp-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              WhatsApp
+            </a>
+            <a href="tel:+919999999999" class="contact-btn call-btn">ðŸ“ž Call</a>
+            <a href="https://instagram.com/ni8owl_daman" target="_blank" class="contact-btn insta-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+        <div class="map-wrap" data-scroll-reveal>
+          <div class="map-border-glow"></div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3726.8!2d72.8316!3d20.4022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be0d43f9a9c0f51%3A0x0!2sDevka%20Beach%20Rd%2C%20Daman!5e0!3m2!1sen!2sin!4v1683000000000!5m2!1sen!2sin"
+            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="footer-glow-top"></div>
+    <div class="footer-particles" id="footerParticles"></div>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="Black and Gold Vintage Luxury Hotel Logo (2).png" alt="NI8OWL" class="footer-logo" />
+          <div class="footer-tagline-text">CAPTURE THE NIGHTS</div>
+          <p class="footer-desc">Daman's most exclusive nightlife experience at Devka Beach Resort.</p>
+        </div>
+        <div class="footer-links-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#about">Experience</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#booking">Book Now</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Experiences</h4>
+          <ul>
+            <li><a href="#experiences">VIP Lounge</a></li>
+            <li><a href="#experiences">DJ Nights</a></li>
+            <li><a href="#experiences">Cocktail Bar</a></li>
+            <li><a href="#experiences">Beach Club</a></li>
+            <li><a href="#experiences">Private Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Connect</h4>
+          <div class="footer-socials">
+            <a href="https://instagram.com/ni8owl_daman" target="_blank" class="fs-icon insta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/919999999999" target="_blank" class="fs-icon wa">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+            </a>
+            <a href="tel:+919999999999" class="fs-icon phone">ðŸ“ž</a>
+          </div>
+          <div class="footer-address">
+            Plot No 78/7, Devka Beach Rd,<br />Nani Daman, Daman 396210
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-line"></div>
+        <div class="footer-bottom-content">
+          <span>Â© 2025 NI8OWL â€” CAPTURE THE NIGHTS. All rights reserved.</span>
+          <span>Devka Beach Resort, Daman</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20book%20at%20NI8OWL" target="_blank" class="wa-float">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+    <span>Reserve Now</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
